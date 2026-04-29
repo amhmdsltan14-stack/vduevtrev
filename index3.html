@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>منصة التحقق الإلكتروني | تحت إشراف البنك المركزي السعودي</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e8f0ff 0%, #d4e4fc 50%, #c2d8f5 100%);
+            color: #1a3a5f;
+            padding: 1.5rem 1rem;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* خلفية ناعمة مع أضواء */
+        .soft-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 20% 40%, rgba(80, 150, 255, 0.15) 0%, rgba(30, 100, 200, 0.05) 70%);
+            animation: gentleGlow 6s ease-in-out infinite;
+        }
+        @keyframes gentleGlow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* رأس الصفحة الاحترافي */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 1.8rem;
+            border-radius: 80px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 80, 120, 0.1);
+        }
+        .right-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .saudi-icon {
+            background: linear-gradient(135deg, #006c35, #008f4a);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0,100,50,0.3);
+        }
+        .saudi-icon i {
+            font-size: 1.2rem;
+        }
+        .request-number {
+            background: linear-gradient(135deg, #1e5a88, #0f4a73);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .current-date {
+            background: rgba(30, 90, 120, 0.1);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #1a5a7a;
+            backdrop-filter: blur(4px);
+        }
+        .badge-sama {
+            background: rgba(30, 90, 120, 0.15);
+            backdrop-filter: blur(6px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1a5a7a;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            color: #0a4a6e;
+            margin: 0.8rem 0;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+        }
+        .sub-title {
+            text-align: center;
+            color: #2c6e9e;
+            margin-bottom: 1.5rem;
+        }
+
+        /* المربعات البيضاء الأنيقة */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .card-step {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1rem;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 100, 150, 0.15);
+        }
+        .card-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 32px -12px rgba(0, 0, 0, 0.12);
+            border-color: rgba(30, 120, 180, 0.3);
+        }
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e6a8f, #0e547a);
+            color: white;
+            width: 34px;
+            height: 34px;
+            text-align: center;
+            line-height: 34px;
+            border-radius: 30px;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+        .card-step h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            color: #1a5f83;
+        }
+        .card-step p {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #3a5e7a;
+        }
+        .code-highlight {
+            background: #f0f7fe;
+            padding: 8px;
+            border-radius: 18px;
+            font-family: monospace;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 4px;
+            color: #1a6a8a;
+            margin: 10px 0;
+        }
+
+        /* قسم نفاذ - تصميم أنيق أزرق مع لمعة */
+        .nafath-premium {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            margin: 1.8rem 0 1.5rem;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 120, 180, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .nafath-premium::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(80, 160, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .nafath-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.8rem;
+            color: #1a6a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* حاوية الدائرة والعداد مع النص الإضافي */
+        .circle-timer-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        /* الدائرة الاحترافية مع لمعة جانبية */
+        .hero-circle-area {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .glow-side-left, .glow-side-right {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .glow-side-left {
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #3b82f6;
+            animation: pulseGlow 2s infinite alternate;
+        }
+        .glow-side-right {
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #60a5fa;
+            animation: pulseGlow 2s infinite alternate-reverse;
+        }
+        @keyframes pulseGlow {
+            0% { opacity: 0.3; transform: translateY(-50%) scale(0.8);}
+            100% { opacity: 0.8; transform: translateY(-50%) scale(1.2);}
+        }
+
+        .hero-circle {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .circle-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #3b82f6, #60a5fa, #1e40af, #3b82f6);
+            animation: rotateRing 8s linear infinite;
+            box-shadow: 0 0 30px rgba(59,130,246,0.5);
+        }
+        @keyframes rotateRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .circle-inner {
+            position: relative;
+            width: 145px;
+            height: 145px;
+            background: linear-gradient(145deg, #f0f9ff, #e6f0fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.05), 0 8px 20px rgba(0,0,0,0.1);
+            border: 2px solid rgba(59,130,246,0.3);
+        }
+        .digits-glam {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1e5a88;
+            font-family: monospace;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #1e5a88, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 8px rgba(59,130,246,0.2);
+        }
+
+        /* العداد التنازلي مع لمعة */
+        .countdown-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        .countdown-box {
+            background: linear-gradient(145deg, #f0f7fe, #ffffff);
+            border-radius: 80px;
+            padding: 0.7rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05), inset 0 1px 0 white;
+            border: 1px solid rgba(59,130,246,0.3);
+        }
+        .countdown-icon {
+            font-size: 1.6rem;
+            color: #3b82f6;
+        }
+        .timer-digits {
+            background: #eef4fc;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: #1e5a88;
+            min-width: 100px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .timer-label-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a7c9c;
+        }
+        
+        /* النص الإضافي تحت العداد: الرقمان الظاهرات + انتظر العداد */
+        .info-note {
+            background: #eef4fa;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #2c6e9e;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        
+        /* المشرف الموثق */
+        .supervisor-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 1.2rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed rgba(59,130,246,0.3);
+        }
+        .verified-badge {
+            background: #1e5a88;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .verified-badge i {
+            color: #ffd966;
+        }
+        .supervisor-name {
+            font-weight: 700;
+            color: #1a5a7a;
+            font-size: 0.85rem;
+        }
+        
+        /* صور متحركة */
+        .sponsors-slider {
+            background: white;
+            border-radius: 36px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+        }
+        .brand-card {
+            background: #f9fbfe;
+            border-radius: 20px;
+            padding: 6px;
+            width: 100px;
+            height: 100px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: gentleMove 3.5s infinite alternate;
+            margin: 0 0.3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        @keyframes gentleMove {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(5px); }
+        }
+        .brand-card img {
+            max-width: 80px;
+            max-height: 70px;
+            object-fit: contain;
+        }
+        
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #4a7c9c;
+            margin-top: 25px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .sama-footer {
+            font-weight: 600;
+            color: #1e5a88;
+        }
+        
+        .control-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+        }
+        .ctrl-btn {
+            background: linear-gradient(135deg, #1e5a88, #0f4a73);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .modal {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem;
+            width: 280px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+            border: 1px solid #cbdde9;
+            z-index: 1000;
+        }
+        .modal input, .modal select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 30px;
+            border: 1px solid #bcd0e0;
+        }
+        .hidden { display: none; }
+        
+        @media (max-width: 680px) {
+            .hero-circle { width: 140px; height: 140px; }
+            .circle-inner { width: 118px; height: 118px; }
+            .digits-glam { font-size: 2.5rem; }
+            .timer-digits { font-size: 1.6rem; min-width: 80px; }
+            .glow-side-left, .glow-side-right { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="soft-glow"></div>
+
+<div class="container">
+    <!-- الرأس مع أيقونة السعودية -->
+    <div class="header-top">
+        <div class="right-section">
+            <div class="saudi-icon">
+                <i class="fas fa-flag-checkered"></i>
+                <span>المملكة العربية السعودية</span>
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="request-number">
+                <i class="fas fa-receipt"></i> رقم الطلب: <span id="requestNumber">5812047</span>
+            </div>
+        </div>
+        <div class="current-date">
+            <i class="far fa-calendar-alt"></i> <span id="currentDate"></span>
+        </div>
+        <div class="badge-sama">
+            <i class="fas fa-university"></i> قسم الإيداع
+        </div>
+    </div>
+    
+    <h1>منصة التحقق الإلكتروني <i class="fas fa-check-circle" style="color:#1e5a88;"></i></h1>
+    <div class="sub-title">توثيق سند الأمر والتمويل بكل أمان</div>
+    
+    <!-- المربعات الأربعة -->
+    <div class="steps-grid">
+        <div class="card-step"><div class="step-number">1</div><h3><i class="fab fa-android"></i> تحميل تطبيق نفاذ</h3><p>حمّل تطبيق "نفاذ" الموحد من المتاجر الرسمية لتوثيق هويتك.</p><div style="display:flex;gap:8px;margin-top:8px;"><a href="#" style="background:#eef2f8;padding:4px 12px;border-radius:30px;font-size:0.7rem;"><i class="fab fa-google-play"></i> جوجل بلاي</a><a href="#" style="background:#eef2f8;padding:4px 12px;border-radius:30px;font-size:0.7rem;"><i class="fab fa-apple"></i> آب ستور</a></div></div>
+        <div class="card-step"><div class="step-number">2</div><h3><i class="fas fa-id-card"></i> دخول نفاذ</h3><p>استخدم بطاقة الأحوال وكلمة مرور أبشر، مع التحقق بالوجه (ثيمات الوجه).</p></div>
+        <div class="card-step"><div class="step-number">3</div><h3><i class="fas fa-qrcode"></i> رمز التأكيد</h3><p>أدخل الرقم الظاهر على الشاشة لتأكيد طلب التمويل:</p><div class="code-highlight" id="dynamicConfirmCode">258 491</div></div>
+        <div class="card-step"><div class="step-number">4</div><h3><i class="fas fa-hourglass-half"></i> إتمام التمويل</h3><p>بعد توقيع سند الأمر يتم التمويل خلال <strong>30 دقيقة</strong> إلى حسابك البنكي.</p><div style="margin-top:10px;background:#eef4fa;border-radius:20px;padding:6px;text-align:center;"><i class="fas fa-clock"></i> متبقي: <span id="countdownMinutes">30</span> دقيقة</div></div>
+    </div>
+    
+    <!-- قسم نفاذ مع الدائرة والعداد وتحت العداد النص الإضافي -->
+    <div class="nafath-premium">
+        <div class="nafath-title">
+            <i class="fas fa-mobile-alt"></i> رمز التحقق من تطبيق نفاذ
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        
+        <div class="circle-timer-wrapper">
+            <!-- الدائرة مع لمعة يمين ويسار -->
+            <div class="hero-circle-area">
+                <div class="glow-side-left"></div>
+                <div class="glow-side-right"></div>
+                <div class="hero-circle">
+                    <div class="circle-ring"></div>
+                    <div class="circle-inner">
+                        <div class="digits-glam" id="circleDigits">24</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- العداد التنازلي -->
+            <div class="countdown-area">
+                <div class="countdown-box">
+                    <div class="countdown-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="timer-digits" id="timerSeconds">60</div>
+                    <div class="timer-label-text">ثانية لإعادة الإرسال</div>
+                </div>
+                <!-- النص الجديد تحت العداد: الرقمان الظاهرات في الشاشة انتظر العداد -->
+                <div class="info-note">
+                    <i class="fas fa-mobile-alt"></i> الرقمان الظاهران في شاشة تطبيق نفاذ — انتظر انتهاء العداد لإعادة الطلب
+                </div>
+            </div>
+        </div>
+        
+        <!-- المشرف الموثق -->
+        <div class="supervisor-section">
+            <div class="verified-badge">
+                <i class="fas fa-check-circle"></i> موثق
+            </div>
+            <div class="supervisor-name">
+                <i class="fas fa-user-check"></i> المشرف: سلطان الشمري
+            </div>
+            <i class="fas fa-certificate" style="color:#1e5a88;"></i>
+        </div>
+    </div>
+    
+    <!-- صور الشركاء المتحركة -->
+    <div class="sponsors-slider">
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <div class="brand-card"><img src="https://media.zid.store/77e44378-d138-436a-ae9b-3dfe4d23cd6d/e8ac714c-8209-4e9a-9fcf-2cf32dae68b8.webp" alt=""></div>
+            <div class="brand-card"><img src="https://media.zid.store/77e44378-d138-436a-ae9b-3dfe4d23cd6d/de266c6e-4a28-446a-b16c-ab58022f3254.webp" alt=""></div>
+            <div class="brand-card"><img src="https://modo3.com/thumbs/fit630x300/60129/1649848151/%D8%A5%D9%84%D9%89_%D9%85%D8%A7%D8%B0%D8%A7_%D8%AA%D8%B1%D9%85%D8%B2_%D8%A7%D9%84%D9%86%D8%AE%D9%84%D8%A9_%D9%81%D9%8A_%D8%B4%D8%B9%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9.jpg" alt=""></div>
+            <div class="brand-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy9XMkJJVaWgR2P9epp8FFRp90w7SGji-E0gCsr6q8IQ&s=10" alt=""></div>
+            <div class="brand-card"><img src="https://www.absher.sa/portal/landing/img/Absher_indvidual_logo.svg" alt=""></div>
+            <div class="brand-card"><img src="https://www.absher.sa/portal/landing/img/vission-logo.png" alt=""></div>
+            <div class="brand-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNXDnD-Yp66OhWSKG3NjOl6UnHhPP4BNeYE2xiXfR2NQ&s=10" alt=""></div>
+        </div>
+    </div>
+    
+    <footer>
+        <span class="sama-footer"><i class="fas fa-university"></i> تحت إشراف البنك المركزي السعودي (ساما)</span> | جميع الحقوق محفوظة
+    </footer>
+</div>
+
+<!-- لوحة التحكم -->
+<div class="control-panel">
+    <button id="openPanelBtn" class="ctrl-btn"><i class="fas fa-sliders-h"></i> لوحة التحكم</button>
+    <div id="controlModal" class="modal hidden">
+        <h4 style="color:#1e5a88;"><i class="fas fa-edit"></i> إعدادات التحكم</h4>
+        <label>رقم الدائرة (رقمين):</label>
+        <input type="text" id="circleInput" maxlength="2" value="24">
+        <label>العداد التنازلي (ثانية):</label>
+        <select id="timerSelect"><option value="30">30 ثانية</option><option value="60" selected>60 ثانية</option><option value="90">90 ثانية</option></select>
+        <div style="display:flex;gap:10px;margin-top:12px;"><button id="saveSettingsBtn" style="background:#1e5a88;color:white;border:none;padding:8px;border-radius:40px;">حفظ</button><button id="closePanelBtn" style="background:#b0c4de;border:none;padding:8px;border-radius:40px;">رجوع</button></div>
+    </div>
+</div>
+
+<script>
+    // رقم الطلب عشوائي 7 أرقام
+    document.getElementById('requestNumber').innerText = Math.floor(1000000 + Math.random() * 9000000);
+    const dateSpan = document.getElementById('currentDate');
+    dateSpan.innerText = new Date().toLocaleDateString('ar-SA', { year:'numeric', month:'long', day:'numeric' });
+    
+    let currentCircleValue = 24;
+    let timerDuration = 60;
+    let timerInterval = null;
+    let timeLeft = timerDuration;
+    
+    const circleSpan = document.getElementById('circleDigits');
+    const timerSpan = document.getElementById('timerSeconds');
+    const confirmSpan = document.getElementById('dynamicConfirmCode');
+    
+    function updateCircleUI() {
+        let val = Math.min(99, Math.max(0, currentCircleValue));
+        circleSpan.innerText = val.toString().padStart(2,'0');
+        currentCircleValue = val;
+    }
+    function stopTimer() { if(timerInterval) { clearInterval(timerInterval); timerInterval=null; } }
+    function startTimer(sec) {
+        stopTimer();
+        timeLeft = sec;
+        timerSpan.innerText = timeLeft;
+        timerInterval = setInterval(() => {
+            if(timeLeft <= 1) { timerSpan.innerText = "0"; stopTimer(); }
+            else { timeLeft--; timerSpan.innerText = timeLeft; }
+        }, 1000);
+    }
+    function resetTimer(dur) { timerDuration = dur; stopTimer(); startTimer(timerDuration); }
+    function refreshCode() { confirmSpan.innerText = Math.floor(100000 + Math.random()*900000).toString().replace(/(\d{3})(?=\d)/g, '$1 '); }
+    
+    function loadSettings() {
+        let savedCircle = localStorage.getItem('circleDigits_final');
+        if(savedCircle !== null) { currentCircleValue = parseInt(savedCircle); if(isNaN(currentCircleValue)) currentCircleValue=24; updateCircleUI(); }
+        let savedTimer = localStorage.getItem('timerDuration_final');
+        if(savedTimer !== null && [30,60,90].includes(parseInt(savedTimer))) { timerDuration = parseInt(savedTimer); resetTimer(timerDuration); }
+        else resetTimer(60);
+        refreshCode();
+        document.getElementById('countdownMinutes').innerText = "30";
+    }
+    function applySettings(circleVal, timerVal) {
+        let newCircle = Math.min(99, Math.max(0, parseInt(circleVal)||0));
+        currentCircleValue = newCircle; updateCircleUI(); localStorage.setItem('circleDigits_final', currentCircleValue);
+        let newTimer = parseInt(timerVal); if([30,60,90].includes(newTimer)) { timerDuration = newTimer; resetTimer(timerDuration); localStorage.setItem('timerDuration_final', timerDuration); }
+        refreshCode();
+    }
+    
+    const openBtn = document.getElementById('openPanelBtn'), modal = document.getElementById('controlModal');
+    const saveBtn = document.getElementById('saveSettingsBtn'), closeBtn = document.getElementById('closePanelBtn');
+    const circleInput = document.getElementById('circleInput'), timerSelect = document.getElementById('timerSelect');
+    openBtn.onclick = () => { modal.classList.toggle('hidden'); circleInput.value = currentCircleValue; timerSelect.value = timerDuration; };
+    saveBtn.onclick = () => { applySettings(circleInput.value, timerSelect.value); modal.classList.add('hidden'); };
+    closeBtn.onclick = () => modal.classList.add('hidden');
+    window.onclick = (e) => { if(!modal.contains(e.target) && e.target!==openBtn && !openBtn.contains(e.target)) modal.classList.add('hidden'); };
+    
+    loadSettings();
+    setInterval(refreshCode, 50000);
+</script>
+</body>
+</html>
